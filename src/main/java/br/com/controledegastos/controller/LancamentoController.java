@@ -29,7 +29,7 @@ public class LancamentoController {
         carregarLancamentos(model);
         model.addAttribute("novoLancamento", new Lancamento());
         model.addAttribute("tipos", TipoLancamento.values());
-        // Garante que o objeto exista para o parser do Thymeleaf na carga inicial da página.
+        // Garante que o objeto exista para o parser do Thymeleaf na carga inicial da pagina.
         model.addAttribute("lancamentoParaEditar", new Lancamento());
         return "index";
     }
@@ -48,6 +48,14 @@ public class LancamentoController {
         return "index :: lista-lancamentos";
     }
 
+    // Endpoint dedicado para retornar apenas o fragmento da lista.
+    // Usado pelo botão "Cancelar" da edição para não injetar a página inteira.
+    @GetMapping("/lancamentos")
+    public String getLancamentos(Model model) {
+        carregarLancamentos(model);
+        return "index :: lista-lancamentos";
+    }
+
     @GetMapping("/lancamentos/editar/{id}")
     public String editLancamento(@PathVariable Long id, Model model) {
         Optional<Lancamento> lancamentoOpt = lancamentoRepository.findById(id);
@@ -56,6 +64,7 @@ public class LancamentoController {
             model.addAttribute("tipos", TipoLancamento.values());
             return "index :: form-edicao";
         }
+        carregarLancamentos(model);
         return "index :: lista-lancamentos";
     }
 

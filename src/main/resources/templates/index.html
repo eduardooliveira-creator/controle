@@ -32,7 +32,6 @@
             --primary-hover-color: #69b4ff;
         }
 
-        /* Estilos Gerais */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
@@ -51,7 +50,6 @@
             transition: background-color 0.3s;
         }
 
-        /* Formulários */
         form {
             display: flex;
             gap: 12px;
@@ -79,7 +77,6 @@
         .add-btn { background-color: var(--primary-color); }
         .add-btn:hover { background-color: var(--primary-hover-color); }
 
-        /* Estrutura da Lista (Flexbox) */
         .list-header, .list-item, .edit-form-row {
             display: flex;
             align-items: center;
@@ -103,7 +100,6 @@
         .valor.despesa { color: var(--red-color); }
         .valor.receita { color: var(--green-color); }
 
-        /* Botões de Ação */
         .actions-wrapper { display: flex; gap: 8px; }
         .action-btn { font-size: 12px; padding: 6px 12px; }
         .edit-btn { background-color: var(--yellow-color); }
@@ -111,7 +107,6 @@
         .save-btn { background-color: var(--green-color); }
         .cancel-btn { background-color: var(--grey-color); }
 
-        /* Tema e Rodapé */
         .footer {
             text-align: center;
             margin-top: 24px;
@@ -149,7 +144,7 @@
             hx-target="#lista-lancamentos"
             hx-swap="innerHTML"
             hx-on::after-request="this.reset()">
-        <input type="text" name="descricao" placeholder="Descrição" required style="flex-grow: 2;">
+        <input type="text" name="descricao" placeholder="Descricao" required style="flex-grow: 2;">
         <input type="number" step="0.01" name="valor" placeholder="Valor" required style="flex-grow: 1;">
         <select name="tipo" required style="flex-grow: 1;">
             <option th:each="tipoOpt : ${tipos}" th:value="${tipoOpt}" th:text="${tipoOpt}"></option>
@@ -160,11 +155,11 @@
     <div id="lista-lancamentos">
         <div th:fragment="lista-lancamentos">
             <div class="list-header">
-                <div class="col-desc">Descrição</div>
+                <div class="col-desc">Descricao</div>
                 <div class="col-valor">Valor</div>
                 <div class="col-data">Data</div>
                 <div class="col-tipo">Tipo</div>
-                <div class="col-acoes">Ações</div>
+                <div class="col-acoes">Acoes</div>
             </div>
 
             <div th:each="lancamento : ${lancamentos}" th:id="'lancamento-' + ${lancamento.id}" class="list-item">
@@ -197,7 +192,7 @@
 </div>
 
 <div class="footer">
-    Laura Israel(c)2026
+    Softhouse(c)2025
 </div>
 
 <div style="display: none;">
@@ -229,8 +224,13 @@
                             hx-include="closest .edit-form-row">
                         Salvar
                     </button>
+                    <!--
+                        IMPORTANTE: usa /lancamentos (não /) para retornar apenas o fragmento.
+                        Chamar / retornaria a página inteira e o HTMX injetaria
+                        todo o HTML dentro do div da lista, quebrando o layout.
+                    -->
                     <button class="action-btn cancel-btn"
-                            th:hx-get="@{/}"
+                            th:hx-get="@{/lancamentos}"
                             hx-target="#lista-lancamentos"
                             hx-swap="innerHTML">
                         Cancelar
