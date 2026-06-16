@@ -6,14 +6,15 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.5.5</version>
-		<relativePath/> </parent>
+		<relativePath/>
+	</parent>
 	<groupId>br.com.controledegastos</groupId>
-	<artifactId>controle-de-gastos02</artifactId>
+	<artifactId>controle-de-gastos</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>controle-de-gastos</name>
-	<description>Aplicação para controle de gastos pessoais</description>
+	<description>Aplicacao para controle de gastos pessoais</description>
 	<properties>
-		<java.version>21</java.version>
+		<java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 	<dependencies>
